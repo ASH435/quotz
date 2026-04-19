@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Painted Echo — A Living Garden of Wisdom</title>
+  <meta name="description" content="An immersive quotes experience inspired by Studio Ghibli. Discover timeless wisdom through watercolor scrollytelling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,300;1,6..72,400;1,6..72,500&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="hero" class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+
+    <!-- 3D Corner Flowers -->
+    <div class="flower-3d flower-3d--hero-tl" aria-hidden="true">
+      <div class="flower-3d__stem"></div>
+      <div class="flower-3d__bloom">
+        <div class="flower-3d__petal" style="--i:0"></div>
+        <div class="flower-3d__petal" style="--i:1"></div>
+        <div class="flower-3d__petal" style="--i:2"></div>
+        <div class="flower-3d__petal" style="--i:3"></div>
+        <div class="flower-3d__petal" style="--i:4"></div>
+        <div class="flower-3d__petal" style="--i:5"></div>
+        <div class="flower-3d__petal" style="--i:6"></div>
+        <div class="flower-3d__center"></div>
+      </div>
+    </div>
+    <div class="flower-3d flower-3d--hero-br" aria-hidden="true">
+      <div class="flower-3d__stem"></div>
+      <div class="flower-3d__bloom flower-3d__bloom--purple">
+        <div class="flower-3d__petal" style="--i:0"></div>
+        <div class="flower-3d__petal" style="--i:1"></div>
+        <div class="flower-3d__petal" style="--i:2"></div>
+        <div class="flower-3d__petal" style="--i:3"></div>
+        <div class="flower-3d__petal" style="--i:4"></div>
+        <div class="flower-3d__petal" style="--i:5"></div>
+        <div class="flower-3d__petal" style="--i:6"></div>
+        <div class="flower-3d__center"></div>
+      </div>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__tagline">
+        <span class="hero__tagline-line"></span>
+        The Painted Echo
+        <span class="hero__tagline-line"></span>
+      </p>
+      <h1 class="hero__quote" id="hero-quote">
+        <span class="hero__quote-line" data-text="In the garden of time,">"In the garden of time,</span>
+        <span class="hero__quote-line" data-text="every moment is a">every moment is a</span>
+        <span class="hero__quote-line hero__quote-line--accent" data-text="blooming flower.">blooming flower."</span>
+      </h1>
+      <p class="hero__bengali">"সময়ের বাগানে, প্রতিটি মুহূর্ত এক ফুটন্ত ফুল।"</p>
+      <div class="hero__divider">
+        <span class="hero__divider-dot"></span>
+        <span class="hero__divider-dot"></span>
+        <span class="hero__divider-dot"></span>
+      </div>
+    </div>
+
+    <div class="hero__scroll-cue" aria-label="Scroll to explore">
+      <div class="hero__scroll-flower">
+        <div class="flower-3d__bloom flower-3d__bloom--mini">
+          <div class="flower-3d__petal" style="--i:0"></div>
+          <div class="flower-3d__petal" style="--i:1"></div>
+          <div class="flower-3d__petal" style="--i:2"></div>
+          <div class="flower-3d__petal" style="--i:3"></div>
+          <div class="flower-3d__petal" style="--i:4"></div>
+          <div class="flower-3d__center"></div>
+        </div>
+      </div>
+      <span>Scroll to explore</span>
+      <svg class="hero__chevron" viewBox="0 0 24 24" width="18" height="18">
+        <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ══════ WILDFLOWER PATH ══════ -->
+  <section id="wildflower-path" class="wildflower">
+    <!-- Floating 3D flowers between sections -->
+    <div class="section-flowers" aria-hidden="true">
+      <div class="flower-3d flower-3d--float" style="--x:10%;--y:5%;--delay:0s;--scale:.7">
+        <div class="flower-3d__bloom flower-3d__bloom--gold"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+      </div>
+      <div class="flower-3d flower-3d--float" style="--x:85%;--y:15%;--delay:1.5s;--scale:.55">
+        <div class="flower-3d__bloom"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__petal" style="--i:5"></div><div class="flower-3d__center"></div></div>
+      </div>
+      <div class="flower-3d flower-3d--float" style="--x:50%;--y:92%;--delay:3s;--scale:.6">
+        <div class="flower-3d__bloom flower-3d__bloom--purple"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+      </div>
+    </div>
+
+    <div class="wildflower__heading-wrap" data-reveal>
+      <p class="section-eyebrow">Chapter Two</p>
+      <h2 class="section-title">The Wildflower Path</h2>
+      <p class="section-subtitle">Wisdom scattered like seeds in the wind</p>
+      <div class="section-title__underline"></div>
+    </div>
+
+    <div class="wildflower__grid">
+      <article class="quote-card quote-card--offset-1" data-reveal>
+        <div class="quote-card__flower-3d" aria-hidden="true">
+          <div class="flower-3d__bloom flower-3d__bloom--card"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+        </div>
+        <span class="quote-card__number">01</span>
+        <blockquote>
+          <p>"The quieter you become, the more you can hear."</p>
+          <cite>— Rumi</cite>
+        </blockquote>
+      </article>
+
+      <article class="quote-card quote-card--offset-2" data-reveal>
+        <div class="quote-card__flower-3d quote-card__flower-3d--purple" aria-hidden="true">
+          <div class="flower-3d__bloom flower-3d__bloom--card flower-3d__bloom--purple"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__petal" style="--i:5"></div><div class="flower-3d__center"></div></div>
+        </div>
+        <span class="quote-card__number">02</span>
+        <blockquote>
+          <p class="quote-bengali">"যদি তোর ডাক শুনে কেউ না আসে, তবে একলা চলো রে।"</p>
+          <p class="quote-translation">If no one responds to your call, then walk alone.</p>
+          <cite>— রবীন্দ্রনাথ ঠাকুর (Rabindranath Tagore)</cite>
+        </blockquote>
+      </article>
+
+      <article class="quote-card quote-card--offset-3" data-reveal>
+        <div class="quote-card__flower-3d" aria-hidden="true">
+          <div class="flower-3d__bloom flower-3d__bloom--card flower-3d__bloom--gold"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+        </div>
+        <span class="quote-card__number">03</span>
+        <blockquote>
+          <p>"Be yourself; everyone else is already taken."</p>
+          <cite>— Oscar Wilde</cite>
+        </blockquote>
+      </article>
+
+      <article class="quote-card quote-card--offset-4" data-reveal>
+        <div class="quote-card__flower-3d" aria-hidden="true">
+          <div class="flower-3d__bloom flower-3d__bloom--card"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+        </div>
+        <span class="quote-card__number">04</span>
+        <blockquote>
+          <p class="quote-bengali">"বল বীর, বল উন্নত মম শির!"</p>
+          <p class="quote-translation">Say, O brave one — my head is held high!</p>
+          <cite>— কাজী নজরুল ইসলাম (Kazi Nazrul Islam)</cite>
+        </blockquote>
+      </article>
+
+      <article class="quote-card quote-card--offset-5" data-reveal>
+        <div class="quote-card__flower-3d quote-card__flower-3d--purple" aria-hidden="true">
+          <div class="flower-3d__bloom flower-3d__bloom--card flower-3d__bloom--purple"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+        </div>
+        <span class="quote-card__number">05</span>
+        <blockquote>
+          <p>"In the middle of difficulty lies opportunity."</p>
+          <cite>— Albert Einstein</cite>
+        </blockquote>
+      </article>
+
+      <article class="quote-card quote-card--offset-6" data-reveal>
+        <div class="quote-card__flower-3d" aria-hidden="true">
+          <div class="flower-3d__bloom flower-3d__bloom--card flower-3d__bloom--gold"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div>
+        </div>
+        <span class="quote-card__number">06</span>
+        <blockquote>
+          <p class="quote-bengali">"চিরদিন কাহারও সমান নাহি যায়, কখনো দিন কখনো রাত।"</p>
+          <p class="quote-translation">No one's fortune stays the same forever — sometimes day, sometimes night.</p>
+          <cite>— বঙ্কিমচন্দ্র চট্টোপাধ্যায় (Bankim Chandra)</cite>
+        </blockquote>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════ SUN-DRENCHED VALLEY ══════ -->
+  <section id="sun-valley" class="sun-valley">
+    <div class="sun-valley__glow"></div>
+    <div class="sun-valley__rays" aria-hidden="true">
+      <div class="sun-valley__ray"></div><div class="sun-valley__ray"></div><div class="sun-valley__ray"></div>
+    </div>
+
+    <div class="sun-valley__content" data-reveal>
+      <div class="sun-valley__flower-cluster" aria-hidden="true">
+        <div class="flower-3d" style="--scale:.5"><div class="flower-3d__bloom"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div></div>
+        <div class="flower-3d" style="--scale:.35;margin-left:-10px;margin-top:15px"><div class="flower-3d__bloom flower-3d__bloom--purple"><div class="flower-3d__petal" style="--i:0"></div><div class="flower-3d__petal" style="--i:1"></div><div class="flower-3d__petal" style="--i:2"></div><div class="flower-3d__petal" style="--i:3"></div><div class="flower-3d__petal" style="--i:4"></div><div class="flower-3d__center"></div></div></div>
+      </div>
+
+      <p class="sun-valley__label">✦ Featured Wisdom ✦</p>
+      <blockquote class="sun-valley__quote" id="featured-quote">
+        <p id="featured-quote-text">"The only way to do great work is to love what you do."</p>
+        <footer><cite id="featured-quote-author">— Steve Jobs</cite></footer>
+      </blockquote>
+
+      <button id="generate-btn" class="sun-valley__btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3m0 12v3m-9-9h3m12 0h3m-3.5-6.5L15 7.5m-6 9L6.5 18.5m0-13L9 7.5m6 9l2.5 2"/></svg>
+        Generate New Wisdom
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════ QUIET GARDEN ══════ -->
+  <section id="quiet-garden" class="quiet-garden">
+    <div class="quiet-garden__content" data-reveal>
+      <h2 class="section-title section-title--light">The Quiet Garden</h2>
+      <p class="section-subtitle section-subtitle--light">Plant your own quote and let it grow</p>
+      <div class="section-title__underline section-title__underline--light"></div>
+
+      <form id="quote-form" class="quote-form" autocomplete="off">
+        <div class="quote-form__field">
+          <input type="text" id="user-quote" placeholder="Your quote..." required />
+          <span class="quote-form__line"></span>
+        </div>
+        <div class="quote-form__field">
+          <input type="text" id="user-author" placeholder="Your name..." />
+          <span class="quote-form__line"></span>
+        </div>
+        <button type="submit" class="quote-form__submit" id="submit-quote-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5m-7 7l7-7 7 7"/></svg>
+          Plant This Quote
+        </button>
+      </form>
+      <div id="planted-message" class="quote-form__success" hidden>
+        <p>Your quote has been planted! 🌱</p>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <nav class="site-footer__links">
+        <a href="#hero">About</a><span class="site-footer__dot">·</span>
+        <a href="#wildflower-path">Archive</a><span class="site-footer__dot">·</span>
+        <a href="#sun-valley">Featured</a>
+      </nav>
+      <p class="site-footer__copy">The Painted Echo — A living garden of wisdom</p>
+    </footer>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
